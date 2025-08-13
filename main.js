@@ -96,7 +96,7 @@ document.addEventListener("DOMContentLoaded", function () {
         .attr("xlink:href", "./diabetes_img2.png")
         .attr("width", "100%")
         .attr("height", "100%");
-      
+
       svg
         .append("image")
         .attr("class", "conclusion-image")
@@ -580,15 +580,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Show line segments connecting meal points
     else if (stepIndex == 4) {
-      // First ensure all points are visible
-      if (!chart.pointGroup.selectAll(".dot").size()) {
-        createPoints(false);
-      }
       if (isScrollingUp) {
         chart.linesCreated = false;
         removeCluster();
         fadeInAxesAndLabels();
         createLines();
+        createPoints(false);
       } else if (isScrollingDown) {
         createLines(true);
       }
@@ -613,7 +610,7 @@ document.addEventListener("DOMContentLoaded", function () {
       } else if (isScrollingUp) {
         const svg = d3.select("svg");
         svg
-          .selectAll("g")
+          .select(".spike-chart")
           .transition()
           .duration(500)
           .style("opacity", 0)
@@ -635,9 +632,7 @@ document.addEventListener("DOMContentLoaded", function () {
           .style("opacity", 0);
         createGlucoseSpike();
       }
-    }
-
-     else if (stepIndex == 11) {
+    } else if (stepIndex == 11) {
       if (isScrollingUp) {
         chart.svg
           .select(".conclusion-image")
@@ -647,7 +642,7 @@ document.addEventListener("DOMContentLoaded", function () {
       } else if (isScrollingDown) {
         const svg = d3.select("svg");
         svg
-          .selectAll("g")
+          .selectAll(".spike-chart")
           .transition()
           .duration(500)
           .style("opacity", 0)
